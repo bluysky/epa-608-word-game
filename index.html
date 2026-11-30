@@ -277,6 +277,15 @@
         font-size: 19px; margin: 14px 0 8px;
       }
       .sum-numkey { font-weight: 900; color: var(--accent); white-space: nowrap; }
+      @media print {
+        body { background: #fff !important; }
+        .modes, #panel-cards, #panel-quiz, #btn-print { display: none !important; }
+        #panel-summary { display: block !important; }
+        .wrap { max-width: 100% !important; padding: 0 !important; }
+        * { color: #000 !important; background: #fff !important; box-shadow: none !important; }
+        .sum-list { border-color: #000 !important; }
+        .sum-item { border-color: #bbb !important; page-break-inside: avoid; }
+      }
     </style>
   </head>
   <body>
@@ -397,6 +406,9 @@
       <!-- ============ 요약 모드 ============ -->
       <section id="panel-summary" class="hidden">
         <p style="font-size:16px; font-weight:700; margin:2px 2px 12px;">EPA 608 시험 단계별로 묶었어요. 코어 42개와 타입 I 17개가 들어 있어요.</p>
+        <div class="btn-row" style="margin-bottom:14px;">
+          <button class="btn primary" id="btn-print" type="button">🖨️ 요약 프린트</button>
+        </div>
         <div id="summary-body"></div>
       </section>
     </div>
@@ -610,6 +622,7 @@
         });
       }
       renderSummary();
+      $("btn-print").addEventListener("click", function () { window.print(); });
       $("sub-line").textContent = "지금까지 공부한 단어 " + WORDS.length + "개 · 어원으로 외우면 오래 기억돼요";
 
       /* ============ 카드 모드 ============ */
